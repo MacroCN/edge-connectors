@@ -8,22 +8,22 @@
  * Deno permission kinds, named as in Deno's `Requires <kind> access` errors.
  */
 export type DeniedPermission =
-  | "read"
-  | "write"
-  | "net"
-  | "env"
-  | "run"
-  | "sys"
-  | "ffi"
-  | "import";
+	| 'read'
+	| 'write'
+	| 'net'
+	| 'env'
+	| 'run'
+	| 'sys'
+	| 'ffi'
+	| 'import';
 
 export type JsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | JsonValue[]
-  | Partial<{ [key in string]: JsonValue }>;
+	| null
+	| boolean
+	| number
+	| string
+	| JsonValue[]
+	| Partial<{ [key in string]: JsonValue }>;
 
 /**
  * A sandbox permission the connector was denied, as the runner reports it.
@@ -31,23 +31,23 @@ export type JsonValue =
  * error shown to the user and never informs a security decision.
  */
 export type PermissionDenial = {
-  kind: DeniedPermission;
-  /**
-   * What was accessed, such as `x.com:443` or a path; at most 512
-   * characters (`MAX_PERMISSION_TARGET_CHARS`).
-   */
-  target: string;
+	kind: DeniedPermission;
+	/**
+	 * What was accessed, such as `x.com:443` or a path; at most 512
+	 * characters (`MAX_PERMISSION_TARGET_CHARS`).
+	 */
+	target: string;
 };
 
 /**
  * Operating systems a `read` entry can be scoped to.
  */
-export type PermissionOs = "macos" | "windows" | "linux";
+export type PermissionOs = 'macos' | 'windows' | 'linux';
 
 export type RawAuthor = {
-  name?: string | null;
-  email?: string | null;
-  url?: string | null;
+	name?: string | null;
+	email?: string | null;
+	url?: string | null;
 };
 
 /**
@@ -63,31 +63,31 @@ export type RawAuthor = {
  * parsing (serde rejects unknown variants).
  */
 export type RawCapability =
-  /**
-   * Connector polls a source and indexes documents (`data-source`).
-   */
-  "data-source";
+	/**
+	 * Connector polls a source and indexes documents (`data-source`).
+	 */
+	'data-source';
 
 export type RawConfig = { fields?: RawConfigField[] };
 
 export type RawConfigField = {
-  id: string;
-  title: string;
-  type: RawFieldType;
-  description?: string | null;
-  placeholder?: string | null;
-  required?: boolean;
-  /**
-   * Required when `field_type` is `Dropdown`. Ordering is preserved
-   * (Vec, not Map) so dropdowns render in the order authors specify.
-   */
-  options?: RawConfigOption[] | null;
-  /**
-   * Author-supplied default. JSON is loose here on purpose; consumers
-   * coerce to the right [`crate::FormFieldValueType`] and reject
-   * mismatches at validation time.
-   */
-  default_value?: JsonValue | null;
+	id: string;
+	title: string;
+	type: RawFieldType;
+	description?: string | null;
+	placeholder?: string | null;
+	required?: boolean;
+	/**
+	 * Required when `field_type` is `Dropdown`. Ordering is preserved
+	 * (Vec, not Map) so dropdowns render in the order authors specify.
+	 */
+	options?: RawConfigOption[] | null;
+	/**
+	 * Author-supplied default. JSON is loose here on purpose; consumers
+	 * coerce to the right [`crate::FormFieldValueType`] and reject
+	 * mismatches at validation time.
+	 */
+	default_value?: JsonValue | null;
 };
 
 /**
@@ -98,36 +98,36 @@ export type RawConfigFieldRef = { config_field: string };
 export type RawConfigOption = { value: string; label: string };
 
 export type RawDocLink = {
-  kind: RawDocLinkKind;
-  /**
-   * Name of the field on the host's `Doc` (core field or metadata
-   * key) whose value is the link target. Resolution semantics
-   * (no dot-path) live on the host side.
-   */
-  field: string;
+	kind: RawDocLinkKind;
+	/**
+	 * Name of the field on the host's `Doc` (core field or metadata
+	 * key) whose value is the link target. Resolution semantics
+	 * (no dot-path) live on the host side.
+	 */
+	field: string;
 };
 
 export type RawDocLinkKind =
-  /**
-   * Aliases mirror the prior Python-connector behavior that called
-   * `kind.to_lowercase() == "url"`, so existing third-party
-   * `connector_meta.yaml` files using `URL` / `Url` keep parsing.
-   * Aliases never round-trip through serialization (canonical form
-   * is the lowercase variant).
-   */
-  "url" | "file";
+	/**
+	 * Aliases mirror the prior Python-connector behavior that called
+	 * `kind.to_lowercase() == "url"`, so existing third-party
+	 * `connector_meta.yaml` files using `URL` / `Url` keep parsing.
+	 * Aliases never round-trip through serialization (canonical form
+	 * is the lowercase variant).
+	 */
+	'url' | 'file';
 
 /**
  * Author-facing field-type names. Maps to [`crate::FormFieldType`] in
  * the runtime crate's manifest parser.
  */
 export type RawFieldType =
-  | "text"
-  | "password"
-  | "number"
-  | "checkbox"
-  | "dropdown"
-  | "directory";
+	| 'text'
+	| 'password'
+	| 'number'
+	| 'checkbox'
+	| 'dropdown'
+	| 'directory';
 
 export type RawIndexedField = { field: string; strategy: RawIndexingStrategy };
 
@@ -138,55 +138,55 @@ export type RawIndexedField = { field: string; strategy: RawIndexingStrategy };
  * manifest schemas without pulling in the heavy host. The host owns the
  * `From<RawIndexingStrategy>` bridge into its concrete enum.
  */
-export type RawIndexingStrategy = "fast_text" | "full_text" | "semantic";
+export type RawIndexingStrategy = 'fast_text' | 'full_text' | 'semantic';
 
 /**
  * Phase-2 strict full manifest. Author-facing source of truth.
  */
 export type RawManifest = {
-  id: string;
-  name: string;
-  version: string;
-  min_gety_app_version: string;
-  entry: string;
-  /**
-   * Host capabilities this connector declares. Required and must be
-   * non-empty (validated in [`crate::ParsedManifest::from_raw`]); a
-   * missing or unknown entry fails strict parsing.
-   */
-  capabilities: RawCapability[];
-  description?: string | null;
-  author?: RawAuthor | null;
-  /**
-   * Icon path relative to the manifest directory.
-   */
-  icon?: string | null;
-  schedule?: RawSchedule | null;
-  config?: RawConfig | null;
-  doc_link?: RawDocLink | null;
-  schema?: RawSchema | null;
-  /**
-   * Sandbox grants. Absent or `"unrestricted"` runs the connector with
-   * the user's full privileges; an object (even `{}`) runs it in the
-   * sandbox with exactly the listed grants. May be omitted, but not set
-   * to `null`.
-   */
-  permissions?: RawPermissions;
-  /**
-   * Format version of the sync results (`state`, document ids, document
-   * content). Bump it when a new release cannot reuse what an older
-   * release synced; Gety then resyncs on upgrade. Defaults to 1.
-   */
-  sync_version?: number | null;
+	id: string;
+	name: string;
+	version: string;
+	min_gety_app_version: string;
+	entry: string;
+	/**
+	 * Host capabilities this connector declares. Required and must be
+	 * non-empty (validated in [`crate::ParsedManifest::from_raw`]); a
+	 * missing or unknown entry fails strict parsing.
+	 */
+	capabilities: RawCapability[];
+	description?: string | null;
+	author?: RawAuthor | null;
+	/**
+	 * Icon path relative to the manifest directory.
+	 */
+	icon?: string | null;
+	schedule?: RawSchedule | null;
+	config?: RawConfig | null;
+	doc_link?: RawDocLink | null;
+	schema?: RawSchema | null;
+	/**
+	 * Sandbox grants. Absent or `"unrestricted"` runs the connector with
+	 * the user's full privileges; an object (even `{}`) runs it in the
+	 * sandbox with exactly the listed grants. May be omitted, but not set
+	 * to `null`.
+	 */
+	permissions?: RawPermissions;
+	/**
+	 * Format version of the sync results (`state`, document ids, document
+	 * content). Bump it when a new release cannot reuse what an older
+	 * release synced; Gety then resyncs on upgrade. Defaults to 1.
+	 */
+	sync_version?: number | null;
 };
 
 export type RawNetEntry = string | RawConfigFieldRef;
 
 export type RawPermissionMode =
-  /**
-   * Run with the user's full privileges (`--allow-all`).
-   */
-  "unrestricted";
+	/**
+	 * Run with the user's full privileges (`--allow-all`).
+	 */
+	'unrestricted';
 
 /**
  * Sandbox grants. Every list defaults to empty.
@@ -195,24 +195,24 @@ export type RawPermissionMode =
  * attribute so specta renders the field as optional (`net?:`) in `types.ts`.
  */
 export type RawPermissionSet = {
-  /**
-   * Hosts the connector may connect to: `"*"`, `host`, `host:port`,
-   * `*.domain`, IPv4 or `[IPv6]` literals, or a `text` config field.
-   */
-  net?: RawNetEntry[];
-  /**
-   * Paths under `~` the connector may read, optionally per OS, or a
-   * `directory` config field.
-   */
-  read?: RawReadEntry[];
-  /**
-   * Environment variable names the connector may read.
-   */
-  env?: string[];
-  /**
-   * Program names the connector may run. Equivalent to full privileges.
-   */
-  run?: string[];
+	/**
+	 * Hosts the connector may connect to: `"*"`, `host`, `host:port`,
+	 * `*.domain`, IPv4 or `[IPv6]` literals, or a `text` config field.
+	 */
+	net?: RawNetEntry[];
+	/**
+	 * Paths under `~` the connector may read, optionally per OS, or a
+	 * `directory` config field.
+	 */
+	read?: RawReadEntry[];
+	/**
+	 * Environment variable names the connector may read.
+	 */
+	env?: string[];
+	/**
+	 * Program names the connector may run. Equivalent to full privileges.
+	 */
+	run?: string[];
 };
 
 /**
@@ -236,25 +236,25 @@ export type RawReadEntry = string | RawScopedRead | RawConfigFieldRef;
  * Absent `schedule` keeps the default interval behavior.
  */
 export type RawSchedule = {
-  /**
-   * Update strategy. Absent means legacy interval shorthand.
-   */
-  strategy?: RawScheduleStrategy | null;
-  /**
-   * Legacy shorthand for an interval (seconds). Prefer `interval_seconds`.
-   * Clamped to ≥ [`MIN_SCHEDULE_INTERVAL_SECONDS`]; sub-minimum values set
-   * [`crate::ParsedSchedule`]'s `interval_was_clamped` so the host can warn.
-   */
-  interval?: number | null;
-  /**
-   * Canonical interval in seconds (used with `strategy: "interval"`).
-   */
-  interval_seconds?: number | null;
-  /**
-   * Daily poll time `HH:mm` or `HH:mm:ss`, local time (used with
-   * `strategy: "daily"`).
-   */
-  time?: string | null;
+	/**
+	 * Update strategy. Absent means legacy interval shorthand.
+	 */
+	strategy?: RawScheduleStrategy | null;
+	/**
+	 * Legacy shorthand for an interval (seconds). Prefer `interval_seconds`.
+	 * Clamped to ≥ [`MIN_SCHEDULE_INTERVAL_SECONDS`]; sub-minimum values set
+	 * [`crate::ParsedSchedule`]'s `interval_was_clamped` so the host can warn.
+	 */
+	interval?: number | null;
+	/**
+	 * Canonical interval in seconds (used with `strategy: "interval"`).
+	 */
+	interval_seconds?: number | null;
+	/**
+	 * Daily poll time `HH:mm` or `HH:mm:ss`, local time (used with
+	 * `strategy: "daily"`).
+	 */
+	time?: string | null;
 };
 
 /**
@@ -262,18 +262,18 @@ export type RawSchedule = {
  * [`crate::ParsedSchedule`], which `gety-core` maps to its runtime config.
  */
 export type RawScheduleStrategy =
-  /**
-   * No automatic polling; the host triggers updates explicitly.
-   */
-  | "manual"
-  /**
-   * Poll every `interval_seconds`.
-   */
-  | "interval"
-  /**
-   * Poll once per day at `time` (`HH:mm` or `HH:mm:ss`, local time).
-   */
-  | "daily";
+	/**
+	 * No automatic polling; the host triggers updates explicitly.
+	 */
+	| 'manual'
+	/**
+	 * Poll every `interval_seconds`.
+	 */
+	| 'interval'
+	/**
+	 * Poll once per day at `time` (`HH:mm` or `HH:mm:ss`, local time).
+	 */
+	| 'daily';
 
 /**
  * Manifest `schema` block — declares extra indexed fields beyond the
@@ -285,7 +285,7 @@ export type RawScheduleStrategy =
  * [`gety_connector_meta::RawSchema`] (`extra_indexed_fields`) untouched.
  */
 export type RawSchema = {
-  extra_gety_indexed_fields?: RawIndexedField[] | null;
+	extra_gety_indexed_fields?: RawIndexedField[] | null;
 };
 
 /**
@@ -293,28 +293,28 @@ export type RawSchema = {
  */
 export type RawScopedRead = { path: string; os: PermissionOs[] };
 
-export type RunnerLogLevel = "debug" | "info" | "warn" | "error";
+export type RunnerLogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 /**
  * Deno -> Rust: one frame per stdout line.
  */
 export type RunnerMessage =
-  | { type: "batch"; updates: WireDocUpdate[]; state?: JsonValue | null }
-  /**
-   * Mandatory terminal frame signalling a *successful, complete* poll. The
-   * host treats its absence as truncation: a runner that reaches stdout EOF
-   * — even with exit code 0 — without emitting `poll_done` is reported as an
-   * error, never as success. Authors must emit exactly one `poll_done` to end
-   * a poll.
-   */
-  | { type: "poll_done" }
-  | {
-      type: "error";
-      message: string;
-      stack?: string | null;
-      permission?: PermissionDenial | null;
-    }
-  | { type: "log"; level: RunnerLogLevel; message: string };
+	| { type: 'batch'; updates: WireDocUpdate[]; state?: JsonValue | null }
+	/**
+	 * Mandatory terminal frame signalling a *successful, complete* poll. The
+	 * host treats its absence as truncation: a runner that reaches stdout EOF
+	 * — even with exit code 0 — without emitting `poll_done` is reported as an
+	 * error, never as success. Authors must emit exactly one `poll_done` to end
+	 * a poll.
+	 */
+	| { type: 'poll_done' }
+	| {
+		type: 'error';
+		message: string;
+		stack?: string | null;
+		permission?: PermissionDenial | null;
+	}
+	| { type: 'log'; level: RunnerLogLevel; message: string };
 
 /**
  * Host -> Deno: one frame written to stdin's first line.
@@ -324,26 +324,26 @@ export type RunnerMessage =
  * compatibility is declared through manifest `min_gety_app_version`.
  */
 export type StartFrame = {
-  /**
-   * @internal Host-managed IPC protocol version. Connector authors should not
-   * set or depend on this field; use manifest `min_gety_app_version` for
-   * author-facing compatibility.
-   */
-  protocol_version: string;
-  config: JsonValue;
-  last_state: JsonValue | null;
-  /**
-   * Absolute path of the connector's persistent data directory.
-   */
-  data_dir: string;
-  /**
-   * Absolute path of the user's home directory; `~` grants resolve
-   * against it.
-   */
-  home_dir: string;
+	/**
+	 * @internal Host-managed IPC protocol version. Connector authors should not
+	 * set or depend on this field; use manifest `min_gety_app_version` for
+	 * author-facing compatibility.
+	 */
+	protocol_version: string;
+	config: JsonValue;
+	last_state: JsonValue | null;
+	/**
+	 * Absolute path of the connector's persistent data directory.
+	 */
+	data_dir: string;
+	/**
+	 * Absolute path of the user's home directory; `~` grants resolve
+	 * against it.
+	 */
+	home_dir: string;
 };
 
-export type WireContentFormat = "plaintext" | "markdown";
+export type WireContentFormat = 'plaintext' | 'markdown';
 
 /**
  * A document delivered from a Deno connector to the Gety host.
@@ -363,31 +363,31 @@ export type WireContentFormat = "plaintext" | "markdown";
  * display; the host validates it when present.
  */
 export type WireDoc = {
-  id: string;
-  title: string;
-  content?: string | null;
-  content_format?: WireContentFormat | null;
-  /**
-   * Author metadata. `url` is commonly used by manifest `doc_link.field`;
-   * the host validates `created_at` when present because preview UI treats
-   * it as a display timestamp. Other keys are connector-defined.
-   */
-  metadata?: JsonValue | null;
-  /**
-   * RFC 3339 string (a strict ISO-8601 profile; include an offset or `Z`).
-   * Host converts to `DateTime<Local>` during `into_core_doc()`; missing →
-   * ingestion time; unparseable → poll error.
-   */
-  doc_updated_at?: string | null;
-  parent_id?: string | null;
-  hide_from_search?: boolean | null;
-  /**
-   * Recommended `<namespace>:<type>` (e.g. `notion:page`, `file:pdf`,
-   * `fs:folder`). Rust host does **not** validate the format; UI
-   * facet logic only recognizes the `file:*` prefix in MVP.
-   */
-  doc_type?: string | null;
-  original_file_size?: number | null;
+	id: string;
+	title: string;
+	content?: string | null;
+	content_format?: WireContentFormat | null;
+	/**
+	 * Author metadata. `url` is commonly used by manifest `doc_link.field`;
+	 * the host validates `created_at` when present because preview UI treats
+	 * it as a display timestamp. Other keys are connector-defined.
+	 */
+	metadata?: JsonValue | null;
+	/**
+	 * RFC 3339 string (a strict ISO-8601 profile; include an offset or `Z`).
+	 * Host converts to `DateTime<Local>` during `into_core_doc()`; missing →
+	 * ingestion time; unparseable → poll error.
+	 */
+	doc_updated_at?: string | null;
+	parent_id?: string | null;
+	hide_from_search?: boolean | null;
+	/**
+	 * Recommended `<namespace>:<type>` (e.g. `notion:page`, `file:pdf`,
+	 * `fs:folder`). Rust host does **not** validate the format; UI
+	 * facet logic only recognizes the `file:*` prefix in MVP.
+	 */
+	doc_type?: string | null;
+	original_file_size?: number | null;
 };
 
 /**
@@ -406,5 +406,5 @@ export type WireDoc = {
  * naming would emit `Upsert` / `Delete`.
  */
 export type WireDocUpdate =
-  | { kind: "upsert"; doc: WireDoc }
-  | { kind: "delete"; id: string };
+	| { kind: 'upsert'; doc: WireDoc }
+	| { kind: 'delete'; id: string };

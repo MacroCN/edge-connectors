@@ -1,5 +1,14 @@
 # @macro_cn/edge-connectors
 
+## 0.1.1
+
+### Patch Changes
+
+- Point the package metadata at the project's own repository: `homepage` →
+  `https://github.com/MacroCN/edge-connectors#readme`, `repository` →
+  `https://github.com/MacroCN/edge-connectors`, `bugs` → its issue tracker. The
+  connector itself is unchanged.
+
 ## 0.1.0
 
 ### Initial release

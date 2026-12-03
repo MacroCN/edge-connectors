@@ -1,7 +1,7 @@
 {
 	"id": "edge",
 	"name": "Microsoft Edge",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"min_gety_app_version": "0.7.0",
 	"entry": "dist/main.js",
 	"icon": "assets/edge.svg",
