@@ -1,5 +1,12 @@
 # @macro_cn/edge-connectors
 
+## 0.1.2
+
+### Patch Changes
+
+- Set the manifest author to `Macro_CN` (it still carried the upstream `yuche`
+  from the Chrome connector). No code or indexing behaviour changes.
+
 ## 0.1.1
 
 ### Patch Changes

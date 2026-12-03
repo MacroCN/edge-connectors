@@ -1,13 +1,13 @@
 {
 	"id": "edge",
 	"name": "Microsoft Edge",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"min_gety_app_version": "0.7.0",
 	"entry": "dist/main.js",
 	"icon": "assets/edge.svg",
 	"description": "Indexes Microsoft Edge bookmarks and browsing history from a local Edge profile.",
 	"author": {
-		"name": "yuche"
+		"name": "Macro_CN"
 	},
 	"capabilities": ["data-source"],
 	"permissions": {
