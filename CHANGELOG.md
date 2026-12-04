@@ -1,5 +1,13 @@
 # @macro_cn/edge-connectors
 
+## 0.1.3
+
+### Patch Changes
+
+- Add repository links to the README shown on npm (repository, issues, releases,
+  changelog) and a Changelog section pointing at the repository's
+  `CHANGELOG.md`. No code or indexing behaviour changes.
+
 ## 0.1.2
 
 ### Patch Changes

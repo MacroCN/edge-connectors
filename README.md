@@ -1,5 +1,11 @@
 # Microsoft Edge Connector for Gety
 
+[Repository](https://github.com/MacroCN/edge-connectors) ·
+[Issues](https://github.com/MacroCN/edge-connectors/issues) ·
+[Releases](https://github.com/MacroCN/edge-connectors/releases) ·
+[Changelog](https://github.com/MacroCN/edge-connectors/blob/main/CHANGELOG.md) ·
+[npm](https://www.npmjs.com/package/@macro_cn/edge-connectors)
+
 Indexes a local Microsoft Edge profile into Gety:
 
 - **Bookmarks** — from the profile's `Bookmarks` JSON file, with folder
@@ -96,3 +102,10 @@ updates/deletes, and per-doc snapshots).
    install from this local folder (build output is not committed).
 3. Optionally change `history_range` (and toggle bookmarks/history).
 4. Wait for the first poll, then search, e.g. `gety search <term>`.
+
+## Changelog
+
+Release notes live in the repository:
+[CHANGELOG.md](https://github.com/MacroCN/edge-connectors/blob/main/CHANGELOG.md),
+with one section per published version; tagged builds are listed under
+[Releases](https://github.com/MacroCN/edge-connectors/releases).
